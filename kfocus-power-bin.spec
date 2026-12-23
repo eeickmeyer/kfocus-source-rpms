@@ -1,33 +1,36 @@
-%global commit 536acf3b28c0a68dff9c5573cb48541c84dff657
-
 Name:           kfocus-power-bin
-Version:        26.04.7
-Release:        2%{?dist}
+Version:        26.04.9
+Release:        3%{?dist}
 Summary:        Power profile, processor frequency, and fan controls
 License:        GPL-2.0-or-later
-URL:            https://github.com/eeickmeyer/kfocus-source
-Source0:        https://github.com/eeickmeyer/kfocus-source/archive/%{commit}.tar.gz
+URL:            https://github.com/kfocus/kfocus-source/
+Source0:        https://github.com/kfocus/kfocus-source/archive/refs/tags/power-bin/%{version}.tar.gz
 Source1:        kfocus-power-profile
 Patch0:         kfocus-power-bin-cpupower.patch
 Patch1:         kfocus-power-bin-fand-driver.patch
 Patch2:         kfocus-power-bin-power-profile.patch
 BuildRequires:  cmake >= 4.2
-BuildRequires:  extra-cmake-modules
-BuildRequires:  gcc
+BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6IconThemes)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6Kirigami2)
+BuildRequires:  cmake(KF6QQC2DesktopStyle)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Gui)
+BuildRequires:  cmake(Qt6Qml)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6QuickControls2)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  extra-cmake-modules >= 6.0.0
 BuildRequires:  gcc-c++
-BuildRequires:  kf6-kcoreaddons-devel
-BuildRequires:  kf6-kiconthemes-devel
-BuildRequires:  kf6-kirigami-devel
-BuildRequires:  kf6-ki18n-devel
-BuildRequires:  kf6-qqc2-desktop-style
 BuildRequires:  pkgconf-pkg-config
-BuildRequires:  qt6-qtbase-devel
-BuildRequires:  qt6-qtdeclarative-devel
-BuildRequires:  systemd-devel
+BuildRequires:  pkgconfig(libsystemd)
+BuildRequires:  systemd-rpm-macros
 Requires:       kernel-tools
 Requires:       hicolor-icon-theme
 Requires:       kfocus-common
 Requires:       kfocus-hw >= 26.04.6-2
+Requires:       kf6-kirigami
 Requires:       kf6-qqc2-desktop-style
 Requires:       kmod
 Requires:       polkit
@@ -39,7 +42,7 @@ Kubuntu Focus power and fan tools for selecting power profiles, processor
 frequency settings, and fan settings.
 
 %prep
-%autosetup -n kfocus-source-%{commit} -p1
+%autosetup -n kfocus-source-power-bin-%{version} -p1
 
 %build
 (cd package-power-bin/kfocus-fand && ./build.sh)
@@ -147,6 +150,10 @@ fi
 %{_datadir}/applications/org.kfocus.power.desktop
 
 %changelog
+* Tue Dec 22 2026 Kubuntu Focus Team <support@kfocus.org> - 26.04.7-3
+- Use CMake and pkg-config capabilities for build dependencies
+- Require Kirigami's QML runtime module
+
 * Sat Nov 14 2026 Kubuntu Focus Team <support@kfocus.org> - 26.04.7-2
 - Configure and start the fan daemon on supported hardware
 - Use the power-profiles D-Bus API with either TuneD or power-profiles-daemon
