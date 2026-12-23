@@ -1,12 +1,10 @@
-%global commit 536acf3b28c0a68dff9c5573cb48541c84dff657
-
 Name:           kfocus-common
-Version:        26.04.12~beta1
+Version:        26.04.16
 Release:        2%{?dist}
 Summary:        Common libraries and application menu for Kubuntu Focus tools
 License:        GPL-2.0-or-later
-URL:            https://github.com/eeickmeyer/kfocus-source
-Source0:        https://github.com/eeickmeyer/kfocus-source/archive/%{commit}.tar.gz
+URL:            https://github.com/kfocus/kfocus-source
+Source0:        %{url}/archive/refs/tags/main/%{version}.tar.gz
 Patch0:         kfocus-common-screen-size.patch
 BuildArch:      noarch
 Requires:       bc
@@ -18,7 +16,7 @@ Common shell and Python libraries, desktop menu data, and icons used by
 Kubuntu Focus tools.
 
 %prep
-%autosetup -n kfocus-source-%{commit} -p1
+%autosetup -n kfocus-source-main-%{version} -p1
 
 %build
 
