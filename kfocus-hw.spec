@@ -1,7 +1,7 @@
 %global commit 536acf3b28c0a68dff9c5573cb48541c84dff657
 
 Name:           kfocus-hw
-Version:        26.04.6
+Version:        26.04.7
 Release:        1%{?dist}
 Summary:        Kubuntu Focus hardware configuration files
 License:        GPL-2.0-or-later
@@ -59,7 +59,7 @@ fi
 %{_datadir}/kfocus-hints/
 
 %changelog
-* Wed Dec 23 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 26.04.6-1
+* Wed Dec 23 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 26.04.7-1
 - Require kfocus-common 26.04.16 for the corrected XE Gen 3 model detection
 
 * Sat Nov 14 2026 Kubuntu Focus Team <support@kfocus.org> - 26.04.6-4
