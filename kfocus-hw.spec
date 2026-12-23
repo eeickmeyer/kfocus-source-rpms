@@ -2,7 +2,7 @@
 
 Name:           kfocus-hw
 Version:        26.04.6
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        Kubuntu Focus hardware configuration files
 License:        GPL-2.0-or-later
 URL:            https://github.com/eeickmeyer/kfocus-source
@@ -10,8 +10,8 @@ Source0:        https://github.com/eeickmeyer/kfocus-source/archive/%{commit}.ta
 Source1:        kfocus-fand-setup
 Source2:        kfocus-sleep-setup
 BuildArch:      noarch
-Requires:       kfocus-common >= 26.04.12~beta1-2
-Requires(post): kfocus-common >= 26.04.12~beta1-2
+Requires:       kfocus-common >= 26.04.16-2
+Requires(post): kfocus-common >= 26.04.16-2
 
 %description
 Hardware configuration files and system hints for Kubuntu Focus systems.
@@ -59,6 +59,9 @@ fi
 %{_datadir}/kfocus-hints/
 
 %changelog
+* Wed Dec 23 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 26.04.6-1
+- Require kfocus-common 26.04.16 for the corrected XE Gen 3 model detection
+
 * Sat Nov 14 2026 Kubuntu Focus Team <support@kfocus.org> - 26.04.6-4
 - Install the sleep hook that disables XHCI wake on supported models, which
   fixes s2idle failing to wake

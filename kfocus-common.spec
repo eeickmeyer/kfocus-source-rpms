@@ -1,6 +1,6 @@
 Name:           kfocus-common
 Version:        26.04.16
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Common libraries and application menu for Kubuntu Focus tools
 License:        GPL-2.0-or-later
 URL:            https://github.com/kfocus/kfocus-source
@@ -65,6 +65,10 @@ ln -s %{_prefix}/lib/kfocus/conf/etc_logrotate.d_kfocus \
 %{_sysconfdir}/logrotate.d/kfocus
 
 %changelog
+* Wed Dec 23 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 26.04.16-1
+- Update to upstream 26.04.16
+- Fix XE Gen 3 screen-size fallback and install its detection tools
+
 * Sat Nov 14 2026 Kubuntu Focus Team <support@kfocus.org> - 26.04.12~beta1-2
 - Fix XE Gen 3 screen-size fallback and install its detection tools
 

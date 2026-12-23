@@ -150,7 +150,7 @@ fi
 %{_datadir}/applications/org.kfocus.power.desktop
 
 %changelog
-* Tue Dec 22 2026 Kubuntu Focus Team <support@kfocus.org> - 26.04.7-3
+* Tue Dec 22 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 26.04.9-3
 - Use CMake and pkg-config capabilities for build dependencies
 - Require Kirigami's QML runtime module
 
